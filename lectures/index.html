@@ -121,6 +121,38 @@
       opacity: 0.7;
       margin-top: 4px;
     }
+    .session-card-title a,
+    a.session-card-title { text-decoration: none; display: block; }
+    /* The card is no longer one big anchor (it now holds a second link), so the
+       title anchor is stretched over the whole card to keep the card clickable. */
+    a.session-card-title::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+    }
+    .session-card-tutorial {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 4px 9px;
+      border: 1px solid rgba(93,218,180,0.3);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .session-card-tutorial:hover {
+      background: rgba(93,218,180,0.16);
+      border-color: rgba(93,218,180,0.6);
+    }
+    .session-card-tutorial svg { flex-shrink: 0; opacity: 0.9; }
     .session-card-arrow {
       margin-top: 4px;
       color: var(--accent);
@@ -292,104 +324,136 @@
     <p class="week-label">Week 1 · Foundations of ML &amp; Representations</p>
     <div class="session-grid">
 
-      <a class="session-card" href="ml-intro.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Bootcamp Introduction</div>
+        <a class="session-card-title" href="ml-intro.html">Bootcamp Introduction</a>
         <div class="session-card-sub">Bootcamp objectives, logistics, and the landscape of ML in chemical sciences</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="molecular-representations.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Evolution of Molecular Representations</div>
+        <a class="session-card-title" href="molecular-representations.html">Evolution of Molecular Representations</a>
         <div class="session-card-sub">SMILES, InChI, SELFIES, fingerprints, expert-crafted features, molecular graphs</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/molecular-representations.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="supervised-learning.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Supervised Learning: Regression &amp; Classification</div>
+        <a class="session-card-title" href="supervised-learning.html">Supervised Learning: Regression &amp; Classification</a>
         <div class="session-card-sub">Bias-variance, hyperparameter optimization, feature selection, different models</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           S. Wahler
         </div>
+        <a class="session-card-tutorial" href="../tutorials/model-training.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="neural-networks.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Neural Networks &amp; Deep Learning</div>
+        <a class="session-card-title" href="neural-networks.html">Neural Networks &amp; Deep Learning</a>
         <div class="session-card-sub">MLPs, backpropagation, Adam, dropout, PyTorch overview</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/deep-learning-neural-network.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="mlips.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Machine-Learned Interatomic Potentials (MLIP)</div>
+        <a class="session-card-title" href="mlips.html">Machine-Learned Interatomic Potentials (MLIP)</a>
         <div class="session-card-sub">Message passing, GCN, GAT, MPNN, PyTorch Geometric</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Madeline Murphy
         </div>
+        <a class="session-card-tutorial" href="../tutorials/gnn-mlip.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="interpretability.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Model Interpretability</div>
+        <a class="session-card-title" href="interpretability.html">Model Interpretability</a>
         <div class="session-card-sub">Interpretable-by-design vs. post-hoc: MDI, permutation importance, ICE/PDP, LIME, and SHAP</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Michael Yusov
         </div>
+        <a class="session-card-tutorial" href="../tutorials/interpretability.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="data-stewardship.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Data Stewardship</div>
+        <a class="session-card-title" href="data-stewardship.html">Data Stewardship</a>
         <div class="session-card-sub">Data management in experimental projects for efficient use in data-driven projects</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Alix Schmidt
         </div>
+        <a class="session-card-tutorial" href="../tutorials/data-stewardship.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="learned-representations.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Learned Representations</div>
+        <a class="session-card-title" href="learned-representations.html">Learned Representations</a>
         <div class="session-card-sub">Pretraining, fine-tuning, transfer learning for chemical tasks</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/pretraining_finetuning.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="generative-models.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Generative Models</div>
+        <a class="session-card-title" href="generative-models.html">Generative Models</a>
         <div class="session-card-sub">Generative modelling with diffusion; applications in molecular design</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Chenghao Liu
         </div>
+        <a class="session-card-tutorial" href="../tutorials/molecule-generation.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
     </div>
 
@@ -400,87 +464,115 @@
       <!-- HIDDEN: unfinished session. Notebook missing and schedule slot unconfirmed.
            To re-publish, delete the surrounding <template> tags. -->
       <template data-unpublished="transformers.html">
-      <a class="session-card" href="transformers.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Transformers</div>
+        <a class="session-card-title" href="transformers.html">Transformers</a>
         <div class="session-card-sub">Self-attention, BERT, ChemBERTa, text-based representations for chemistry</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/chemberta.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
       </template>
 
-      <a class="session-card" href="design-of-experiments.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Design of Experiments (DOE)</div>
+        <a class="session-card-title" href="design-of-experiments.html">Design of Experiments (DOE)</a>
         <div class="session-card-sub">Factorial design, screening, response surfaces, and experimental planning strategies</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Alix Schmidt
         </div>
+        <a class="session-card-tutorial" href="../tutorials/design-of-experiments.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="active-learning.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Active Learning Theory</div>
+        <a class="session-card-title" href="active-learning.html">Active Learning Theory</a>
         <div class="session-card-sub">Query strategies: uncertainty, BALD, core-set, pool-based vs. stream-based</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/dft-active-learning.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="bayesian-optimization.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Bayesian Optimization</div>
+        <a class="session-card-title" href="bayesian-optimization.html">Bayesian Optimization</a>
         <div class="session-card-sub">Surrogates, EI/UCB/PI, BO loop, molecular &amp; materials discovery, multi-objective BO</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Jules Schleinitz
         </div>
+        <a class="session-card-tutorial" href="../tutorials/reaction-bo.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
       <!-- HIDDEN: unfinished session. Notebook missing and schedule slot unconfirmed.
            To re-publish, delete the surrounding <template> tags. -->
       <template data-unpublished="uncertainty-quantification.html">
-      <a class="session-card" href="uncertainty-quantification.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Uncertainty Quantification</div>
+        <a class="session-card-title" href="uncertainty-quantification.html">Uncertainty Quantification</a>
         <div class="session-card-sub">Calibration, conformal prediction, ensembles, Bayesian NNs, reliability diagrams</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Date TBD
         </div>
+        <a class="session-card-tutorial" href="../tutorials/uncertainty-quantification.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
       </template>
 
-      <a class="session-card" href="rags.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Retrieval-Augmented Generation (RAG)</div>
+        <a class="session-card-title" href="rags.html">Retrieval-Augmented Generation (RAG)</a>
         <div class="session-card-sub">RAG, tool use, literature extraction, hallucination limits</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           S. Wahler
         </div>
+        <a class="session-card-tutorial" href="../tutorials/rag-assistant.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
-      <a class="session-card" href="agentic-ai.html">
+      <div class="session-card">
         <span class="session-card-badge">Lecture</span>
-        <div class="session-card-title">Agentic AI for Chemistry</div>
+        <a class="session-card-title" href="agentic-ai.html">Agentic AI for Chemistry</a>
         <div class="session-card-sub">ReAct, Coscientist, multi-agent systems, self-driving laboratories</div>
         <div class="session-card-meta">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           B. Reiner | J. Wade
         </div>
+        <a class="session-card-tutorial" href="../tutorials/react-agent.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Companion tutorial
+        </a>
         <div class="session-card-arrow">→</div>
-      </a>
+      </div>
 
     </div>
 
